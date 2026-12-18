@@ -2,7 +2,7 @@
 id = "safehouses"
 dll = "viper_safehouses.dll"
 name = "Safehouses"
-description = "Claim any house, motel, or interior as a persistent safehouse with map blips, Sprint Indoors (bypass forced slow-walk inside safehouses, hotels, and interiors), Instant Hotel Lobby <-> Room Elevator-Skip Fast Travel (for Ch.4 Hotel Suite 701 plus any custom linked lobby entrance), Sleep & Autosave, Wardrobe (3 outfit slots + clothing editor), Heal & Ammo Refill, Interior NPC Clearing, Driveway Vehicle Persistence, and a Launcher Settings UI."
+description = "Claim any house, motel, or interior as a persistent safehouse with map blips, Sprint Indoors (sprint, jump and mantle instead of the forced slow-walk inside safehouses, hotels, apartments like the Pegassi Towers Residence, and interiors), Instant Hotel Lobby <-> Room Elevator-Skip Fast Travel (for Ch.4 Hotel Suite 701 plus any custom linked lobby entrance), Sleep & Autosave, Wardrobe (3 outfit slots + clothing editor), Heal & Ammo Refill, Interior NPC Clearing, Driveway Vehicle Persistence, and a Launcher Settings UI."
 license = "GPL-3.0-or-later"
 abi = 2
 ui = "viper_safehouses.ui.html"

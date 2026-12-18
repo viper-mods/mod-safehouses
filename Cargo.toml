@@ -1,7 +1,7 @@
 [package]
 name = "viper-safehouses"
 description = "Claim any safehouse, motel, enterable house, or Ch.4 Hotel Suite 701 as your own: sprint indoors, instant hotel lobby <-> room elevator-skip fast travel, sleep & save, wardrobe, heal/refill, NPC clearing, and driveway cars."
-version = "0.3.0"
+version = "0.3.1"
 edition = "2021"
 license = "GPL-3.0-or-later"
 publish = false

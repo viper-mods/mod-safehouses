@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.1
+
+- **Fixed: Sprint Indoors did nothing in the Pegassi Towers Residence** (reported by timmyty): the
+  lobby and penthouse kept you at a walk and blocked jumping and mantling. That safehouse does not
+  use the movement-restriction record Sprint Indoors cleared; the game refuses sprint, jump and
+  mantle there because your location is an interior. Sprint Indoors now also answers "not an
+  interior" for your own location at the three sprint checks, and lets the game set its own
+  "free movement" bits for jump and mantle, in every interior. The other interior systems keep the
+  game's answer.
+- **Sprint Indoors now covers jump and mantle** (same toggle, same setting).
+- Works alongside timmyty's
+  [SprintJumpMantle](https://github.com/timmyty/pegassi-towers-free-movement): the two mods change
+  different bytes, and Safehouses removes its interior checks while Sprint Indoors is off.
+- Credit: timmyty's SprintJumpMantle showed which game checks force walking in the towers; this
+  release is our own implementation of that approach.
+
 ## v0.3.0
 
 - **New: Sprint Indoors** (ON by default) — jog and sprint freely inside safehouses, hotels, apartments, and interiors without being forced into a slow walk. Coexists cleanly with other indoor mods and reverts cleanly on toggle/unload.

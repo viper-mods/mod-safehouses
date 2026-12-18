@@ -2,8 +2,8 @@
 //! as your own.
 //!
 //! Features:
-//! - **Sprint Indoors** (ON by default): jog and sprint freely inside safehouses, hotels,
-//!   apartments, and interiors without being forced into a slow walk.
+//! - **Sprint Indoors** (ON by default): sprint, jump and mantle inside safehouses, hotels,
+//!   apartments (the Pegassi Towers Residence too), and interiors instead of a forced slow walk.
 //! - **Instant Hotel Lobby <-> Room Fast Travel** (ON by default): skip elevators and stairs
 //!   between hotel/apartment lobbies and upstairs rooms — built-in for Chapter 4 Hotel (Suite 701
 //!   <-> Ground Floor Lobby) plus linkable on any built-in or custom safehouse!
@@ -217,7 +217,7 @@ fn register(m: &mut Mod) {
         }
         let st_snap = s.borrow().sprint;
         viper::log!(
-            "safehouses: v{} ready ({} house(s), {} claimed{}, sprint_indoors={}, sprint_sig={}, sprint_hook={}, sprint_shared={}, hotel_ft={}, prompts={})",
+            "safehouses: v{} ready ({} house(s), {} claimed{}, sprint_indoors={}, sprint_sig={}, sprint_hook={}, sprint_shared={}, interior_gates={}/4 ({} left to another mod), hotel_ft={}, prompts={})",
             VERSION,
             houses(g).len(),
             houses(g).iter().filter(|h| owned(g, &h.id)).count(),
@@ -226,6 +226,8 @@ fn register(m: &mut Mod) {
             st_snap.sig_ok,
             st_snap.hook_owned,
             st_snap.hook_shared_with_other_mod,
+            st_snap.gates_installed,
+            st_snap.gates_taken,
             cfg.hotel_fast_travel,
             cfg.lobby_auto_prompt,
         );
@@ -341,10 +343,12 @@ fn register(m: &mut Mod) {
             set_sprint_indoors(g, &s_sprint, next)?;
             let st = s_sprint.borrow().sprint;
             Ok(Args::new().with(format!(
-                "sprint_indoors={} hook_owned={} bypass_hits={} ticks_lifted={}",
+                "sprint_indoors={} hook_owned={} interior_gates={}/4 bypass_hits={} gate_hits={} ticks_lifted={}",
                 next,
                 st.hook_owned,
+                st.gates_installed,
                 indoor_sprint::hook_bypass_count(),
+                indoor_sprint::gate_hit_count(),
                 st.ticks_lifted
             )))
         });
@@ -958,7 +962,7 @@ impl SafeMenu {
                 .detail(format!("{} pair(s)", 1 + links.len()))
                 .description("Direct jumps between Ch.4 Hotel Lobby & Suite 701 or link a lobby to any safehouse"),
             Row::toggle("Sprint Indoors", cfg.sprint_indoors)
-                .description("Jog and sprint freely inside safehouses, hotels, and interiors (no forced slow-walk)"),
+                .description("Sprint, jump and mantle inside safehouses, hotels, and interiors (no forced slow-walk)"),
             Row::toggle("Hotel Lobby <-> Room Fast Travel", cfg.hotel_fast_travel)
                 .description("Enable instant elevator-skip fast travel between hotel lobbies and upstairs rooms"),
             Row::toggle("Lobby & Elevator Prompts [E]", cfg.lobby_auto_prompt)
